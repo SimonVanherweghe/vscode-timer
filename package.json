@@ -1,0 +1,67 @@
+{
+  "name": "vscode-timer",
+  "displayName": "Countdown Timer",
+  "description": "A countdown timer in the VS Code status bar",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "timer.start",
+        "title": "Timer: Start / Resume"
+      },
+      {
+        "command": "timer.pause",
+        "title": "Timer: Pause"
+      },
+      {
+        "command": "timer.reset",
+        "title": "Timer: Reset"
+      },
+      {
+        "command": "timer.set5",
+        "title": "Timer: Set 5 minutes"
+      },
+      {
+        "command": "timer.set10",
+        "title": "Timer: Set 10 minutes"
+      },
+      {
+        "command": "timer.set15",
+        "title": "Timer: Set 15 minutes"
+      },
+      {
+        "command": "timer.set30",
+        "title": "Timer: Set 30 minutes"
+      },
+      {
+        "command": "timer.setCustom",
+        "title": "Timer: Set Custom Time"
+      },
+      {
+        "command": "timer.showMenu",
+        "title": "Timer: Show Menu"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && vscode-test"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.80.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "typescript": "^5.0.0"
+  }
+}
