@@ -135,7 +135,7 @@ export class CountdownTimer {
     this.totalSeconds = minutes * 60;
     this.remainingSeconds = this.totalSeconds;
     this.state = "idle";
-    this.updateDisplay();
+    this.start();
   }
 
   private tick(): void {

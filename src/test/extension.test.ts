@@ -126,10 +126,9 @@ suite("CountdownTimer – setDuration", () => {
     assert.strictEqual(t.getRemainingSeconds(), 10 * 60);
   });
 
-  test("setDuration resets state to idle even when running", () => {
-    t.start();
+  test("setDuration starts the timer immediately", () => {
     t.setDuration(15);
-    assert.strictEqual(t.getState(), "idle");
+    assert.strictEqual(t.getState(), "running");
   });
 
   test("setDuration accepts fractional minutes", () => {
@@ -252,37 +251,44 @@ suite("Extension integration", () => {
     }
   });
 
-  test("timer.set5 sets duration to 5 minutes", async () => {
+  test("timer.set5 sets duration to 5 minutes and starts immediately", async () => {
     await vscode.commands.executeCommand("timer.set5");
     const t = getTimer()!;
     assert.strictEqual(t.getTotalSeconds(), 5 * 60);
-    assert.strictEqual(t.getState(), "idle");
+    assert.strictEqual(t.getState(), "running");
+    await vscode.commands.executeCommand("timer.reset");
   });
 
-  test("timer.set10 sets duration to 10 minutes", async () => {
+  test("timer.set10 sets duration to 10 minutes and starts immediately", async () => {
     await vscode.commands.executeCommand("timer.set10");
     const t = getTimer()!;
     assert.strictEqual(t.getTotalSeconds(), 10 * 60);
+    assert.strictEqual(t.getState(), "running");
+    await vscode.commands.executeCommand("timer.reset");
   });
 
-  test("timer.set15 sets duration to 15 minutes", async () => {
+  test("timer.set15 sets duration to 15 minutes and starts immediately", async () => {
     await vscode.commands.executeCommand("timer.set15");
     const t = getTimer()!;
     assert.strictEqual(t.getTotalSeconds(), 15 * 60);
+    assert.strictEqual(t.getState(), "running");
+    await vscode.commands.executeCommand("timer.reset");
   });
 
-  test("timer.set30 sets duration to 30 minutes", async () => {
+  test("timer.set30 sets duration to 30 minutes and starts immediately", async () => {
     await vscode.commands.executeCommand("timer.set30");
     const t = getTimer()!;
     assert.strictEqual(t.getTotalSeconds(), 30 * 60);
+    assert.strictEqual(t.getState(), "running");
+    await vscode.commands.executeCommand("timer.reset");
   });
 
-  test("timer.start transitions timer to running", async () => {
+  test("timer.start transitions a reset timer back to running", async () => {
     await vscode.commands.executeCommand("timer.set5");
+    await vscode.commands.executeCommand("timer.reset");
     await vscode.commands.executeCommand("timer.start");
     const t = getTimer()!;
     assert.strictEqual(t.getState(), "running");
-    // Clean up
     await vscode.commands.executeCommand("timer.reset");
   });
 
